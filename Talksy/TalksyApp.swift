@@ -10,11 +10,16 @@ import SwiftUI
 @main
 struct TalksyApp: App {
     let persistenceController = PersistenceController.shared
-
+    
+    @StateObject private var appState = AppState()
+    @AppStorage("isLoggedIn") var isLoggedIn: Bool = false
+    
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            RootView()
+                .environmentObject(appState)
+                .preferredColorScheme(.dark)
         }
     }
 }
